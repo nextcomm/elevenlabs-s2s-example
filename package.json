@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node app",
     "build": "npm install",
-    "jslint": "eslint app.js lib --fix"
+    "jslint": "eslint app.js lib --fix",
+    "test": "node --test"
   },
   "author": "Hoan HL",
   "license": "MIT",
