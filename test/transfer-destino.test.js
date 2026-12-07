@@ -1,7 +1,7 @@
 // node --test   (sem dependência: usa o runner do próprio Node)
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { equipeKey, destinoDaEquipe, formataDestino, binaDaPerna } = require('../lib/transfer-destino');
+const { equipeKey, destinoDaEquipe, formataDestino, binaDaPerna, ramalValido } = require('../lib/transfer-destino');
 
 const MAPA = { agendamentos: '6301', financeiro: '6302', autorizacao: '6303', 'acolhimento e ouvidoria': '6305' };
 
@@ -32,4 +32,17 @@ test('binaDaPerna: "cliente" usa quem ligou (sem 55); senão o configurado', () 
   assert.equal(binaDaPerna('cliente', '', '4621013000'), '4621013000');
   assert.equal(binaDaPerna('4133305800', '5546999112233', 'x'), '4133305800');
   assert.equal(binaDaPerna(null, '5546999112233', '4133305800'), '4133305800');
+});
+
+test('ramalValido: só ramal interno de 3 a 5 dígitos, sem começar com 0', () => {
+  assert.equal(ramalValido('9995'), '9995');
+  assert.equal(ramalValido('ramal 9 9 9 5'), '9995');
+  assert.equal(ramalValido(' 1200 '), '1200');
+  assert.equal(ramalValido('300'), '300');
+  assert.equal(ramalValido('12'), null);          // curto demais
+  assert.equal(ramalValido('123456'), null);      // longo demais (número externo)
+  assert.equal(ramalValido('0800'), null);        // começa com 0
+  assert.equal(ramalValido('41999998888'), null); // celular
+  assert.equal(ramalValido(''), null);
+  assert.equal(ramalValido(undefined), null);
 });
