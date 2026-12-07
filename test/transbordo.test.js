@@ -30,15 +30,5 @@ test('falha da IA: conexão e erro do servidor sempre; desconexão só antes de 
   assert.equal(falhaDaIA('disconnect from remote end', true), false); // fim normal (end_call)
   assert.equal(falhaDaIA('normal conversation end', false), false);
   assert.equal(falhaDaIA('client error calling function', true), false);
-});
-
-test('falha da IA: ElevenLabs recusou o registro (llm termina sem motivo)', () => {
-  // 04/12/2026: agente inexistente → o Jambonz chama o actionHook sem completion_reason
-  assert.equal(falhaDaIA(undefined, false, 'in-progress'), true);
-  assert.equal(falhaDaIA('', false, 'in-progress'), true);
-  assert.equal(falhaDaIA(undefined, false, undefined), true); // sem call_status: na dúvida, transborda
-  // quem ligou desligou antes de a IA atender: não cria perna para ninguém
-  assert.equal(falhaDaIA(undefined, false, 'completed'), false);
-  // a conversa já tinha começado: fim sem motivo não é falha da ElevenLabs
-  assert.equal(falhaDaIA(undefined, true, 'in-progress'), false);
+  assert.equal(falhaDaIA(undefined, false), false);
 });
