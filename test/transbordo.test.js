@@ -28,7 +28,18 @@ test('falha da IA: conexão e erro do servidor sempre; desconexão só antes de 
   assert.equal(falhaDaIA('server failure', true), true);
   assert.equal(falhaDaIA('disconnect from remote end', false), true);
   assert.equal(falhaDaIA('disconnect from remote end', true), false); // fim normal (end_call)
-  assert.equal(falhaDaIA('normal conversation end', false), false);
   assert.equal(falhaDaIA('client error calling function', true), false);
-  assert.equal(falhaDaIA(undefined, false), false);
+});
+
+test('falha da IA: ElevenLabs recusou o registro (llm termina com o motivo padrão, sem eventos)', () => {
+  // 07/12/2026, agente inválido: /final com "normal conversation end", call_status in-progress, 0 eventos
+  assert.equal(falhaDaIA('normal conversation end', false, 'in-progress'), true);
+  assert.equal(falhaDaIA(undefined, false, 'in-progress'), true);
+  assert.equal(falhaDaIA('', false, undefined), true);
+  // a conversa já tinha começado (ex.: transferência redireciona o llm): fim normal
+  assert.equal(falhaDaIA('normal conversation end', true, 'in-progress'), false);
+  assert.equal(falhaDaIA(undefined, true, 'in-progress'), false);
+  // quem ligou desligou antes de a IA atender: não cria perna para ninguém
+  assert.equal(falhaDaIA('normal conversation end', false, 'completed'), false);
+  assert.equal(falhaDaIA(undefined, false, 'completed'), false);
 });
