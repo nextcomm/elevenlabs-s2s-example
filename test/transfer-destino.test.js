@@ -46,3 +46,17 @@ test('ramalValido: só ramal interno de 3 a 5 dígitos, sem começar com 0', () 
   assert.equal(ramalValido(''), null);
   assert.equal(ramalValido(undefined), null);
 });
+
+test('destinoComMenu: 0800/0300 (com ou sem 55, com ou sem +) pedem teclas; o resto não', () => {
+  const { destinoComMenu } = require('../lib/transfer-destino');
+  assert.equal(destinoComMenu('558005700800'), true);
+  assert.equal(destinoComMenu('+558005700800'), true);
+  assert.equal(destinoComMenu('08005700800'), true);
+  assert.equal(destinoComMenu('0800 570 0800'), true);
+  assert.equal(destinoComMenu('03003030303'), true);
+  assert.equal(destinoComMenu('551135121849'), false);
+  assert.equal(destinoComMenu('+551135121849'), false);
+  assert.equal(destinoComMenu('6302'), false);
+  assert.equal(destinoComMenu('5541980012345'), false);
+  assert.equal(destinoComMenu(null), false);
+});
